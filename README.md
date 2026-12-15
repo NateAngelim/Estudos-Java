@@ -40,3 +40,42 @@ First study session focused on Java fundamentals using **IntelliJ IDEA**, contin
 - Integer division (`int / int`) truncates decimals; cast at least one operand to `double` when decimal precision is needed.
 - `String` values should be compared with `.equals()` or `.equalsIgnoreCase()`, not `==`.
 - In Java, `else if` is an `else` followed by a new `if`, requiring `(...)` around the condition and `{}` around the code block.
+
+# Java — Day 3: `java.util.Random`, `Math` & `printf`
+
+Hands-on practice transitioning from Python to Java, focusing on pseudo-random generation, built-in math utilities, formatted console output, and clean repository organization.
+
+## Topics Covered
+
+### 1. `java.util.Random` & Conditional Logic
+- Imported `java.util.Random` and instantiated `Random random = new Random();`.
+- Worked with `nextInt(bound)` where `bound` is an **exclusive** upper limit (e.g., `random.nextInt(7)` generates `0`–`6`, so `random.nextInt(7) + 1` shifts the range to `1`–`7`).
+- General closed-interval formula for integers in `[min, max]`:
+  ```java
+  int value = random.nextInt(max - min + 1) + min;
+  ```
+- Used `random.nextBoolean()` for two-state simulations (`HEADS` / `TAILS`) paired with `if / else`.
+- Followed Java naming conventions (`camelCase` for variables like `isHeads`, `PascalCase` for public classes matching the `.java` filename).
+
+### 2. `Math` Class (`java.lang.Math`) & Numeric Precision
+- Used `Math` constants (`Math.PI`, `Math.E`) and static methods (`Math.pow`, `Math.sqrt`, `Math.abs`, `Math.round`, `Math.ceil`, `Math.floor`) without explicit `import` (since `java.lang` is auto-imported) or `new`.
+- Avoided integer division truncation by using floating-point literals such as `4.0 / 3.0` instead of `4 / 3`.
+- Consolidated related circle formulas (circumference, area, and volume) into a single program rather than duplicating nearly identical files.
+
+### 3. Formatted Output with `System.out.printf`
+- Learned the format specifier structure:
+  ```text
+  %[flags][width][.precision][specifier-character]
+  ```
+- Practiced `%s` (`String`), `%d` (integers), `%.2f` (two decimal places), and `%n` (platform-independent newline).
+- Passed arguments after the format string separated by commas (avoiding `MissingFormatArgumentException` and literal format strings inside `println`).
+- Kept `char` literals in single quotes (`'...'`) and `String` literals in double quotes (`"..."`).
+
+## Programs & Files
+
+- **Hypotenuse Calculator** — Reads sides `a` and `b` via `Scanner` and computes $\sqrt{a^2 + b^2}$ using `Math.sqrt` and `Math.pow`.
+- **`CircleMetrics.java`** — Reads `radius` once and calculates circumference ($2\pi r$), area ($\pi r^2$), and volume ($\frac{4}{3}\pi r^3$).
+- **`CompoundInterestCalculator.java`** — Reads `principal`, annual interest `rate` (converted from `%` via `/ 100`), `timesCompounded`, and `years`, computing $A = P\left(1 + \frac{r}{n}\right)^{nt}$ and formatting output with `printf`.
+- **Coin Flip (`CoinFlip.java`)** — Simulates `HEADS` or `TAILS` using `random.nextBoolean()` and `if / else`.
+
+```
